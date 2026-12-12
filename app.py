@@ -209,7 +209,7 @@ st.sidebar.markdown(
    
 def load_login_data():
     conn = sqlite3.connect(
-    str(Path(__file__).parent / "access_ai.db")
+    "access_ai.db"
     )
     cursor = conn.cursor()
 
@@ -241,7 +241,7 @@ def load_login_data():
 
 def init_db():
     conn = sqlite3.connect(
-        str(Path(_file_).parent / "access_ai.db")
+        "access_ai.db"
     )
     cursor = conn.cursor()
 
@@ -272,7 +272,7 @@ init_db()
 logins = load_login_data()
 def load_security_alerts():
     conn = sqlite3.connect(
-        str(Path(__file__).parent / "access_ai.db")
+        "access_ai.db"
     )
     cursor = conn.cursor()
     cursor.execute("""
@@ -290,7 +290,7 @@ def load_security_alerts():
     return records
 def create_security_alert(username, alert_type, details):
     conn = sqlite3.connect(
-        str(Path(__file__).parent / "access_ai.db")
+        "access_ai.db"
     )
     cursor = conn.cursor()
     cursor.execute("""
@@ -308,7 +308,7 @@ def create_security_alert(username, alert_type, details):
 
 def save_login_attempt(username, success):
     conn = sqlite3.connect(
-        str(Path(__file__).parent / "access_ai.db")
+        "access_ai.db"
     )
     cursor = conn.cursor()
 
@@ -353,7 +353,7 @@ df["Risk Level"] = df.apply(
 )
 
 conn = sqlite3.connect(
-    str(Path(__file__).parent / "access_ai.db")
+    "access_ai.db"
 )
 
 total = conn.execute(
