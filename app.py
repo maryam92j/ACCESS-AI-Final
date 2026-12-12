@@ -239,7 +239,36 @@ def load_login_data():
 
     return login_data
 
+def init_db():
+    conn = sqlite3.connect(
+        str(Path(_file_).parent / "access_ai.db")
+    )
+    cursor = conn.cursor()
 
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS login_attempts (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            username TEXT,
+            success INTEGER,
+            attempt_time TEXT
+        )
+    """)
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS security_alerts (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            username TEXT,
+            alert_type TEXT,
+            details TEXT,
+            created_at TEXT
+        )
+    """)
+
+    conn.commit()
+    conn.close()
+
+
+init_db()
 logins = load_login_data()
 def load_security_alerts():
     conn = sqlite3.connect(
