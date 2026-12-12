@@ -342,15 +342,21 @@ def calculate_risk(failed, hour):
     return "Low"
 
 
-df = pd.DataFrame(logins)
-
-df["Risk Level"] = df.apply(
-    lambda row: calculate_risk(
-        row["Failed Attempts"],
-        row["Login Hour"]
-    ),
-    axis=1
+df = pd.DataFrame(
+    logins,
+    columns=["User", "Failed Attempts", "Login Hour"]
 )
+
+if not df.empty:
+    df["Risk Level"] = df.apply(
+        lambda row: calculate_risk(
+            row["Failed Attempts"],
+            row["Login Hour"]
+        ),
+        axis=1
+    )
+else:
+    df["Risk Level"] = pd.Series(dtype="object")
 
 conn = sqlite3.connect(
     "access_ai.db"
